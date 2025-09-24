@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+
+
+html {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+.swiper {
+    /* BẮT BUỘC phải có 'position' để 'z-index' hoạt động */
+    position: relative; 
+    width: 100%;
+    height: 100vh;
+    perspective: 1500px; 
+    z-index: 3; /* Cao nhất */
+}
+.slide-content {
+    /* Lấy lại các thuộc tính background từ .swiper-slide cũ */
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* DÒNG QUAN TRỌNG: Chuyển transition vào đây */
+    transition: transform 3s ease-in-out;
+}
+.swiper-slide.zoomed .slide-content {
+    transform: scale(100) translateY(-100px); 
+    transition: transform 10s ease-out, transform 3s ease-out;
+}
+
+#image1 {
+    background-image: url('material/devas-2.png');
+}
+#image2 {
+    background-image: url('material/manusya-5.png');
+}
+#image3 {
+    background-image: url('material/atula-2.png');
+}
+#image4 {
+    background-image: url('material/naraka-3.png');
+}
+#image5 {
+    background-image: url('material/preta-2.png');
+}
+#image6 {
+    background-image: url('material/tiryagyoni.png');
+}
+#main-sketch-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+}
+
+#overlay-sketch-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+    pointer-events: none; 
+}
+
+.textswiper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.textswiper .swiper-slide {
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: center;
+    
+}
+
+.textswiper h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 4rem; 
+    padding-bottom: 4rem; 
+    transition: opacity 0.02s ease; 
+    text-shadow: 2px 1px rgba(1, 39, 88, 0.43);
+}
+
+#textstyle1 {
+    color: rgb(0, 16, 161); 
+    text-shadow: 0 0 35px rgb(255, 255, 255);
+}
+#textstyle2 {
+    color: rgb(255, 255, 255); 
+    text-shadow: 0 0 30px rgb(60, 57, 217);
+}
+
+h2 {
+    position: absolute;         
+    top: 2rem;                   
+    left: 50%;                   
+    transform: translateX(-50%); 
+    width: 100%;                
+    z-index: 11;                
+    pointer-events: none;        
+    font-size: 1.5rem;           
+    font-family: 'Uncial Antiqua', cursive;
+    color: white;               
+    text-shadow: 0 0 6px rgba(9, 9, 17, 0.954); 
+    text-align: center;
+    transition: opacity 0.2s ease; 
+    transition-delay: 3s;
+}
+
+body.animation-active h2 {
+    opacity: 0;
+}
+
+#mandala-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 3; 
+    opacity: 0;
+    transform: scale(0.8); 
+    pointer-events: none; 
+    transition: opacity 2s ease-out, transform 2s ease-out;
+}
+
+#mandala-container.visible {
+    opacity: 1;
+    transform: scale(1); 
+    pointer-events: auto; 
+    transition: opacity 3s ease-in 3s, transform 1s ease-out;
+}
+#ellipse-sketch-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none; 
+}
+
+
+
+
+
+.poem-description {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 12;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease-in-out 0s;
+}
+
+.poem-description.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.7s ease-in-out 3s;
+}
+
+.poem-description > div {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0; 
+    transition: opacity 0.6s ease-in-out;
+}
+
+.poem-description > div.active {
+    opacity: 1; 
+}
+
+.poem1, .poem2 {
+    position: absolute; 
+    z-index: 5;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.poem1 { left: 5.5rem; }
+.poem2 { right: 5.5rem; }
+
+main p {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    opacity: 80%;
+    text-shadow: 0 0 5px black;
+}
+
+.gate1 p, .gate2 p, .gate3 p {
+    color: rgb(255, 255, 255);
+}
+.gate4 p, .gate5 p, .gate6 p {
+    color: rgb(255, 241, 240);
+}

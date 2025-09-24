@@ -1,0 +1,78 @@
+/* Thiết lập cơ bản cho body để loại bỏ margin mặc định */
+@import url('https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif; /* Thêm font chữ cho dễ nhìn */
+}
+
+/* Định vị container của canvas để làm nền */
+#main-sketch-container {
+    position: fixed; /* Giữ cố định khi cuộn trang */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* ĐẶC BIỆT QUAN TRỌNG: Đặt canvas ra lớp sau cùng */
+}
+
+/* Căn chỉnh và tạo kiểu cho nội dung chính */
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Chiếm toàn bộ chiều cao màn hình */
+    color: white; /* Đổi màu chữ thành trắng để dễ đọc trên nền tối */
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+main h2 {
+    position: absolute; 
+    font-size: 2rem;
+    font-family: "Cormorant Garamond", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+#line1 {
+    top: 38rem
+}
+#line2 {
+    top: 41.688rem
+}
+main p {
+    margin: 0 0 0 0;
+    font-family: "Cormorant Garamond", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.5rem;
+    opacity: 80%; 
+}
+
+.logo {
+    background-image: url(material/logo.png);
+    width: 50vw; 
+    height: 100%; 
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat; 
+    position: absolute; 
+    top: -10rem; 
+}
+.seperate {
+    margin-top: 3rem; 
+}
+.part1 {
+    margin-top: 5rem; 
+}
+#instruction {
+    position: absolute; 
+    bottom: 5.5rem; 
+    font-size: 1rem; 
+}

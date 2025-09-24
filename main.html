@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Main A3 Interactive</title>
+	<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+</head>
+<body>
+    <main>
+        <div id="main-sketch-container"></div>
+        <div id="ellipse-sketch-container"></div>
+
+        <div id="overlay-sketch-container"></div>
+
+
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><div class="slide-content" id="image1"></div></div>
+                <div class="swiper-slide"><div class="slide-content" id="image2"></div></div>
+                <div class="swiper-slide"><div class="slide-content" id="image3"></div></div>
+                <div class="swiper-slide"><div class="slide-content" id="image4"></div></div>
+                <div class="swiper-slide"><div class="slide-content" id="image5"></div></div>
+                <div class="swiper-slide"><div class="slide-content" id="image6"></div></div>
+            </div>
+        </div>
+
+        <div class="textswiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" id="textstyle1"><h1>Devas</h1></div>
+                <div class="swiper-slide" id="textstyle1"><h1>Manusya</h1></div>
+                <div class="swiper-slide" id="textstyle1"><h1>Asura</h1></div>
+                <div class="swiper-slide" id="textstyle2"><h1>Naraka</h1></div>
+                <div class="swiper-slide" id="textstyle2"><h1>Preta</h1></div>
+                <div class="swiper-slide" id="textstyle2"><h1>Tiryagyoni</h1></div>
+            </div>
+        </div>
+        <div id="mandala-container"></div>
+
+    <div class="poem-description">
+        <div class="gate1">
+            <div class="poem1">
+                <p>Gieo mười nghiệp thiện, tâm không vướng trần</p>
+                <p>Cõi Trời hưởng phước, muôn phần an yên.<p>
+            </div>
+            <div class="poem2">
+                <p>Bố thí hoan hỷ, giữ giới trong sạch,
+                <p>Tâm từ bi giúp người qua khó khăn.</p>    
+            </div>
+        </div>
+
+        <div class="gate2">
+            <div class="poem1">
+                <p>Năm giới giữ vẹn, nhân không mất,</p>
+                <p>Làm Người nếm đủ, đắng cay ngọt bùi.<p>
+            </div>
+            <div class="poem2">
+                <p>Chẳng hại mạng sống, không lừa dối ai,</p>
+                <p>Chẳng lấy của người, giữ mình chẳng sai.<p>
+            </div>
+        </div>
+
+        <div class="gate3">
+            <div class="poem1">
+                <p>Gieo nhân lành nhưng dạ còn sân,</p>
+                <p>A-tu-la kiếp, chiến tranh chẳng ngừng.<p>
+            </div>
+            <div class="poem2">
+                <p>Làm phước nhưng cốt để hơn người,</p>
+                <p>Lòng đầy đố kỵ, miệng cười mà tâm khinh.</p>    
+            </div>
+        </div>
+        
+        <div class="gate4">
+            <div class="poem1">
+                <p>Gieo nhân sân hận, gươm đao,</p>
+                <p>Địa Ngục lạnh giá, thét gào khổ đau..<p>
+            </div>
+            <div class="poem2">
+                <p>Tâm gieo tà kiến, buông lời nguyền cay,</p>
+                <p>Tay gây máu chảy, tội này chất đầy.</p>    
+            </div>
+        </div>
+
+        <div class="gate5">
+            <div class="poem1">
+                <p>Lòng tham gieo kiếp đói nghèo,</p>
+                <p>Ngạ Quỷ muôn thuở, khổ theo khát thèm.<p>
+            </div>
+            <div class="poem2">
+                <p>Của tiền tích trữ, chẳng cho một ai,</p>
+                <p>Thấy người đói khổ, tâm không đoái hoài.</p>    
+            </div>
+        </div>
+
+        <div class="gate6">
+            <div class="poem1">
+                <p>Nhân si mê, trí tuệ lu mờ,</p>
+                <p>Mang thân cầm thú, bơ vơ trả vay..<p>
+            </div>
+            <div class="poem2">
+                <p>Vay nợ chẳng trả, lừa gạt hại nhân,</p>
+                <p>Sống không lý lẽ, mê đắm xác thân.</p>    
+            </div>
+        </div>
+    </div>
+
+    </main>
+	<script src="js/slider.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/lines.js"></script>
+    <script src="js/xpress.js"></script>
+    <script src="js/mandala.js"></script>
+    <script src="js/appear.js"></script>
+    <script src="js/ellipse.js"></script> 
+    <script src="js/sound.js"></script>
+</body>
+</html>
