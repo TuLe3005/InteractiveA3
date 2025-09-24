@@ -1,16 +1,5 @@
-// ===================================================================
-// FILE: mandala.js (Phiên bản đã sửa lỗi)
-// Chứa toàn bộ logic, các lớp vẽ, và bộ điều khiển cho Mandala Animation.
-// Nó sẽ tạo ra một đối tượng toàn cục là `MandalaApp` với một phương thức
-// là `create()` để file bên ngoài có thể khởi tạo và điều khiển animation.
-// ===================================================================
-
 (function(window) {
     'use strict';
-
-    // ===================================================================
-    // PHẦN 1: CÁC LỚP DRAWER (Họa sĩ) - KHÔNG THAY ĐỔI
-    // ===================================================================
 
     class BaseDrawer {
         constructor(buffer) {
@@ -114,9 +103,6 @@
         }
     }
 
-    // ===================================================================
-    // PHẦN 2: BỘ ĐIỀU KHIỂN MÀU SẮC (Color Controller) - KHÔNG THAY ĐỔI
-    // ===================================================================
     class ColorController {
       constructor(buffer, rings, targetColor) {
         this.buffer = buffer; this.rings = rings; this.targetColor = targetColor;
@@ -202,7 +188,6 @@
 
             const targetColor = p.color(0, 243, 255);
             
-            // << SỬA LỖI TẠI ĐÂY: Thêm case 0 một cách tường minh >>
             switch (type) {
                 case 0: 
                     drawer = new FlowerStarDrawer(mainBuffer); 
@@ -229,7 +214,6 @@
                     rings = _createDiamondData(); 
                     break;
                 default: 
-                    // Trường hợp dự phòng nếu có lỗi
                     drawer = new FlowerStarDrawer(mainBuffer); 
                     rings = _createFlowerStarData(); 
                     break;
@@ -304,9 +288,6 @@
             window.isMandalaBeingDragged = false;
         }
         
-        // ===================================================================
-        // --- CÁC HÀM TẠO DỮ LIỆU ---
-        // ===================================================================
         
         function _createFlowerStarData() { const d = []; const nR = 16, sR = 80, eR = 240, mTA = mainBuffer.radians(35), tO = 20, nP = 20; const cI = mainBuffer.color(255, 0, 134), cM = mainBuffer.color(255, 178, 225), cO = mainBuffer.color(0, 120, 253); for (let i = 0; i < nR; i++) { const r = mainBuffer.map(i, 0, nR - 1, sR, eR); const nC = (i < nR/2) ? mainBuffer.lerpColor(cI, cM, mainBuffer.map(i, 0, nR/2 -1, 0, 1)) : mainBuffer.lerpColor(cM, cO, mainBuffer.map(i, nR/2, nR -1, 0, 1)); let t = mainBuffer.map(i, 0, nR - 1, 0, mTA); if (i % 2 !== 0) { t *= -1; } d.push({ valleyRadius: r, tipRadius: r + tO, npoints: nP, twistAngle: t, originalColor: nC, currentColor: nC, noiseOffset: i * 10 }); } return d; }
         
@@ -314,20 +295,14 @@
         const d = []; 
        const nL = 30, dist = 16; 
     
-    // --- BƯỚC 1: Sao chép 3 màu gốc từ FlowerStar ---
-    const cI = mainBuffer.color(255, 0, 134);      // Màu hồng đậm (trong cùng)
-    const cM = mainBuffer.color(255, 178, 225); // Màu hồng nhạt (ở giữa)
-    const cO = mainBuffer.color(0, 120, 253);   // Màu xanh (ngoài cùng)
+    const cI = mainBuffer.color(255, 0, 134);      
+    const cM = mainBuffer.color(255, 178, 225); 
+    const cO = mainBuffer.color(0, 120, 253);  
 
-    // Tính tổng số lớp để chia dải màu cho chính xác
     const totalLayers = nL - 10;
 
     for (let i = 10; i <= nL; i++) { 
-        // Tạo một chỉ số chạy từ 0 để tính toán màu
         const colorIndex = i - 10;
-
-        // --- BƯỚC 2: Sao chép logic hòa trộn màu từ FlowerStar ---
-        // Áp dụng dải màu 2 phần: (hồng -> hồng nhạt) rồi (hồng nhạt -> xanh)
         const nC = (colorIndex < totalLayers / 2) 
             ? mainBuffer.lerpColor(cI, cM, mainBuffer.map(colorIndex, 0, totalLayers / 2 - 1, 0, 1)) 
             : mainBuffer.lerpColor(cM, cO, mainBuffer.map(colorIndex, totalLayers / 2, totalLayers - 1, 0, 1));
@@ -343,19 +318,15 @@
         function _createTriangleData() { 
     const d = []; const nL = 12, s = 16, nT = 12, iB = 80, oB = 100, wF = 1.05; 
     
-    // --- BƯỚC 1: Sao chép 3 màu gốc từ FlowerStar ---
-    const cI = mainBuffer.color(255, 0, 134);      // Màu hồng đậm (trong cùng)
-    const cM = mainBuffer.color(255, 178, 225); // Màu hồng nhạt (ở giữa)
-    const cO = mainBuffer.color(0, 120, 253);   // Màu xanh (ngoài cùng)
+ 
+    const cI = mainBuffer.color(255, 0, 134);      
+    const cM = mainBuffer.color(255, 178, 225); 
+    const cO = mainBuffer.color(0, 120, 253);   
 
     for (let i = 0; i < nL; i++) { 
         const iR = iB + i * s; 
         const oR = oB + i * s; 
         const tW = 2 * iR * mainBuffer.sin(mainBuffer.PI / nT) * wF; 
-
-        // --- BƯỚC 2: Áp dụng logic hòa trộn màu 3 điểm ---
-        // Nửa đầu: Chuyển từ Hồng đậm -> Hồng nhạt
-        // Nửa sau: Chuyển từ Hồng nhạt -> Xanh
         const nC = (i < nL / 2)
             ? mainBuffer.lerpColor(cI, cM, mainBuffer.map(i, 0, (nL / 2) - 1, 0, 1))
             : mainBuffer.lerpColor(cM, cO, mainBuffer.map(i, nL / 2, nL - 1, 0, 1));
@@ -408,10 +379,6 @@
       };
       return new p5(sketch, containerId);
     }
-    
-    // ===================================================================
-    // PHẦN 4: XUẤT BẢN RA BÊN NGOÀI - KHÔNG THAY ĐỔI
-    // ===================================================================
     window.MandalaApp = {
         create: createMandalaAnimation
     };

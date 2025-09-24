@@ -36,16 +36,13 @@ gsap.to('body', {
         });
     }
 
-    // Lắng nghe sự kiện nhấn phím
+ 
     document.addEventListener('keydown', (event) => {
-        // Chuyển ký tự nhập vào thành chữ thường để đảm bảo hoạt động với cả 'i' và 'I'
         const key = event.key.toLowerCase();
 
         if (key === 'x') {
-            // Gọi hàm chuyển trang với URL mong muốn
             goToPage('main.html');
         } else if (key === 'i') {
-            // Gọi hàm chuyển trang đến info.html khi nhấn phím 'I'
             goToPage('info.html');
         }
     });

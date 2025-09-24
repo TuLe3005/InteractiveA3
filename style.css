@@ -7,22 +7,18 @@ html {
   overflow: hidden;
 }
 .swiper {
-    /* BẮT BUỘC phải có 'position' để 'z-index' hoạt động */
     position: relative; 
     width: 100%;
     height: 100vh;
     perspective: 1500px; 
-    z-index: 3; /* Cao nhất */
+    z-index: 3; 
 }
 .slide-content {
-    /* Lấy lại các thuộc tính background từ .swiper-slide cũ */
     width: 100%;
     height: 100%;
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
-    
-    /* DÒNG QUAN TRỌNG: Chuyển transition vào đây */
     transition: transform 3s ease-in-out;
 }
 .swiper-slide.zoomed .slide-content {
@@ -155,10 +151,6 @@ body.animation-active h2 {
     z-index: 3;
     pointer-events: none; 
 }
-
-
-
-
 
 .poem-description {
     position: fixed;

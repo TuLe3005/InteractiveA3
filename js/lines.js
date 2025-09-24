@@ -1,5 +1,3 @@
-// File: lines.js (PHIÊN BẢN ĐƯỢC ĐIỀU KHIỂN)
-
 const linesSketch = ( p ) => {
 
   const SIDES = 16;
@@ -11,7 +9,7 @@ const linesSketch = ( p ) => {
   const animationSpeed = 0.015;
   
   let testLinesOffset = 0;
-  let testLinesAlpha = 255; // Bắt đầu hiển thị
+  let testLinesAlpha = 255; 
   const FADE_SPEED = 15;
   let testLines2Alpha = 0;
 
@@ -25,14 +23,6 @@ const linesSketch = ( p ) => {
     updateBasedOnState();
   };
 
-  // ==========================================================
-  // << PHẦN THAY ĐỔI QUAN TRỌNG >>
-  // ==========================================================
-
-  /**
-   * "Công tắc" công khai. File bên ngoài sẽ gọi hàm này.
-   * Nó sẽ tự động xử lý việc bắt đầu hoặc reset chu trình.
-   */
   p.triggerCycle = function() {
     if (animationState === 'IDLE') {
       animationState = 'ANIMATING';
@@ -44,18 +34,11 @@ const linesSketch = ( p ) => {
   };
 
   /**
-   * Hàm công khai để file bên ngoài có thể hỏi trạng thái hiện tại.
-   * @returns {'IDLE'|'ANIMATING'|'FINISHED'} Trạng thái hiện tại.
+   * @returns {'IDLE'|'ANIMATING'|'FINISHED'} 
    */
   p.getState = function() {
     return animationState;
   }
-
-  // Hàm keyPressed đã được XÓA khỏi đây.
-
-  // ==========================================================
-  // CÁC HÀM CÒN LẠI GIỮ NGUYÊN
-  // ==========================================================
 
   function updateBasedOnState() {
     if (animationState === 'IDLE') {
